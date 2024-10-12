@@ -1,3 +1,5 @@
+from typing import Tuple
+
 courses = {}
 
 def get_positive_int(prompt):
@@ -21,15 +23,11 @@ def input_grade():
         except ValueError:
             print("Please enter a valid integer.")
 
-def is_passed(course: str) -> None:
-    if course in courses:
-        grade = courses.get(course)
-        if grade > 5:
-            print(f"You passed {course} with {grade}.")
-        else:
-            print(f"You did NOT pass {course}!")
-    else:
-        print(f"Didn't find {course} in the dictionary!")
+def is_passed(course_name: str) ->  Tuple[bool, int]: # (predmet_polozen, ocjena)
+    if course_name not in courses:
+        return False, 0
+    grade = courses[course_name]
+    return grade > 5, grade
 
 def zadatak_1():
     try:
@@ -45,7 +43,16 @@ def zadatak_1():
         print("Please enter a valid integer.")
 
     course = input("Enter the course name (e.g. CS324): ")
-    is_passed(course)
+    passed, grade = is_passed(course)
+
+    if grade == 0:
+        print(f"Couldn't find {course} in the dictionary!")
+    elif passed:
+        print(f"You passed {course} with {grade}.")
+    else:
+        print(f"Sorry, you did NOT pass {course}")
+
+    # print(f"Return value: ({passed}, {grade})")
 
 if __name__ == "__main__":
     zadatak_1()
