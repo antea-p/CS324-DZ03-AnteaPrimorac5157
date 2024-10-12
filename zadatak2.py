@@ -1,20 +1,13 @@
 import random
 
 def zadatak2():
-    random_numbers = []
+    random_numbers = [random.randint(1, 1000) for _ in range(5157)]
+    print(*random_numbers, sep='\n')
 
-    for _ in range(5157):
-        new_number = random.randint(1, 1000)
-        random_numbers.append(new_number)
-
-    for number in random_numbers:
-        print(number)
-
-    sorted_numbers = sorted(random_numbers, reverse=True)
     print("------------------------------------------")
     print("AFTER SORTING:")
-    for number in sorted_numbers:
-        print(number)
+
+    print(*sorted(random_numbers, reverse=True), sep='\n')
 
 if __name__ == "__main__":
     zadatak2()

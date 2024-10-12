@@ -18,8 +18,7 @@ def input_grade():
             grade = int(input("Enter the grade (5-10): "))
             if 5 <= grade <= 10:
                 return grade
-            else:
-                print("Grade must be between 5 and 10.")
+            print("Grade must be between 5 and 10.")
         except ValueError:
             print("Please enter a valid integer.")
 
