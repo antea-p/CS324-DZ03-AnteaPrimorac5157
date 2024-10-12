@@ -32,8 +32,6 @@ def zadatak_1():
     try:
         number : int = get_positive_int("Enter the number of exams: ")
 
-        # _ je throaway varijabla koju koristimo kad nam
-        # ne treba trenutna vrijednost iteratora
         for _ in range(number):
             course_name = input("Enter the course name (e.g. CS324): ")
             grade = input_grade()
