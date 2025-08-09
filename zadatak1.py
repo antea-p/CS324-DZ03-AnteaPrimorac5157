@@ -8,19 +8,19 @@ def get_positive_int(prompt):
             value = int(input(prompt))
             if value > 0:
                 return value
-            print("Please enter a positive number.")
+            print("Unesite pozitivan cijeli broj.")
         except ValueError:
-            print("Please enter a valid integer.")
+            print("Unesite validan cijeli broj.")
 
 def input_grade():
     while True:
         try:
-            grade = int(input("Enter the grade (5-10): "))
+            grade = int(input("Unesite ocjenu (5-10): "))
             if 5 <= grade <= 10:
                 return grade
-            print("Grade must be between 5 and 10.")
+            print("Ocjena mora biti između 5 i 10.")
         except ValueError:
-            print("Please enter a valid integer.")
+            print("Unesite validan cijeli broj.")
 
 def is_passed(course_name: str) ->  Tuple[bool, int]: # (predmet_polozen, ocjena)
     if course_name not in courses:
@@ -30,26 +30,26 @@ def is_passed(course_name: str) ->  Tuple[bool, int]: # (predmet_polozen, ocjena
 
 def zadatak_1():
     try:
-        number : int = get_positive_int("Enter the number of exams: ")
+        number : int = get_positive_int("Unesite broj ispita: ")
 
         for _ in range(number):
-            course_name = input("Enter the course name (e.g. CS324): ")
+            course_name = input("Unesite šifru predmeta (npr. CS324): ")
             grade = input_grade()
             courses[course_name] = grade
     except ValueError:
-        print("Please enter a valid integer.")
+        print("Unesite validan cijeli broj.")
 
-    course = input("Enter the course name (e.g. CS324): ")
+    print("=" * 30)
+
+    course = input("Pretražite imenik po šifri predmeta (npr. CS324): ")
     passed, grade = is_passed(course)
 
     if grade == 0:
-        print(f"Couldn't find {course} in the dictionary!")
+        print(f"U imeniku nije nađen {course}!")
     elif passed:
-        print(f"You passed {course} with {grade}.")
+        print(f"Položili ste {course} za ocjenu {grade}.")
     else:
-        print(f"Sorry, you did NOT pass {course}")
-
-    # print(f"Return value: ({passed}, {grade})")
+        print(f"Nažalost, niste položili {course}")
 
 if __name__ == "__main__":
     zadatak_1()
